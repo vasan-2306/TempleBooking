@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login History</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>📊 Login History</h1>
+</header>
+
+<div class="admin">
+
+<button onclick="loadLogs()">Load History</button>
+
+<table border="1" width="100%" id="logTable">
+
+<tr>
+<th>Time</th>
+<th>Status</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function loadLogs(){
+
+    let logs = JSON.parse(localStorage.getItem("loginLogs")) || [];
+
+    let table = document.getElementById("logTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+    `;
+
+    logs.forEach(l => {
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${l.time}</td>
+            <td>${l.status}</td>
+        `;
+    });
+
+}
+
+</script>
+
+</body>
+</html>

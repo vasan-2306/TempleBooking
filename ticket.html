@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temple Ticket</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- QR CODE LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="ticket-bg">
+
+    <div class="ticket-box">
+
+        <h1>Sri Kamakshi Ambal Devasthanam</h1>
+        <h2>OFFICIAL ENTRY TICKET</h2>
+
+        <hr>
+
+        <p><b>Ticket No:</b> <span id="ticketNo"></span></p>
+        <p><b>Name:</b> <span id="tName"></span></p>
+        <p><b>Age:</b> <span id="tAge"></span></p>
+        <p><b>Gender:</b> <span id="tGender"></span></p>
+        <p><b>Mobile:</b> <span id="tMobile"></span></p>
+        <p><b>Date:</b> <span id="tDate"></span></p>
+        <p><b>Time:</b> <span id="tTime"></span></p>
+        <p><b>Persons:</b> <span id="tPersons"></span></p>
+
+        <!-- QR -->
+        <div id="qrcode"></div>
+
+        <br>
+
+        <button onclick="window.print()">🖨 Print Ticket</button>
+
+        <button onclick="downloadTicket()">📥 Download</button>
+
+        <br><br>
+
+        <a href="index.html">
+            <button>🏠 Back to Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+const booking = JSON.parse(localStorage.getItem("booking"));
+
+function generateTicketNo(){
+    return "KAM-" + Date.now().toString().slice(-8);
+}
+
+if (booking) {
+
+    const ticketNo = generateTicketNo();
+
+    document.getElementById("ticketNo").textContent = ticketNo;
+    document.getElementById("tName").textContent = booking.name;
+    document.getElementById("tAge").textContent = booking.age;
+    document.getElementById("tGender").textContent = booking.gender;
+    document.getElementById("tMobile").textContent = booking.mobile;
+    document.getElementById("tDate").textContent = booking.visitDate;
+    document.getElementById("tTime").textContent = booking.timeSlot;
+    document.getElementById("tPersons").textContent = booking.persons;
+
+    // QR DATA
+    const qrData =
+        "Ticket: " + ticketNo +
+        "\nName: " + booking.name +
+        "\nDate: " + booking.visitDate +
+        "\nTime: " + booking.timeSlot;
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: qrData,
+        width: 120,
+        height: 120
+    });
+
+} else {
+    alert("No booking found!");
+    window.location.href = "booking.html";
+}
+
+// OPTIONAL: simple download (print style save)
+function downloadTicket(){
+    window.print();
+}
+</script>
+
+</body>
+</html>
